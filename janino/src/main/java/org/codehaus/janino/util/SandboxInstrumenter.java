@@ -29,6 +29,7 @@ import java.util.List;
 
 import org.codehaus.commons.compiler.CompileException;
 import org.codehaus.commons.compiler.Location;
+import org.codehaus.commons.compiler.sandbox.Guard;
 import org.codehaus.janino.Java;
 import org.codehaus.janino.Java.Annotation;
 import org.codehaus.janino.Java.BlockStatement;
@@ -60,7 +61,9 @@ import org.codehaus.janino.Java.WhileStatement;
 public
 class SandboxInstrumenter extends DeepCopier {
 
-    private static final String[] GUARD = { "org", "codehaus", "commons", "compiler", "sandbox", "Guard" };
+    // Derived from the class literal (and not spelled out as identifiers), so that it stays correct when the JARs are
+    // relocated ("shaded") into another package.
+    private static final String[] GUARD = Guard.class.getName().split("\\.");
 
     // The (approximate) size of a reference in an array, in bytes.
     private static final int REFERENCE_SIZE = 4;
