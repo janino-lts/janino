@@ -1,0 +1,6 @@
+#* text=auto eol=lf
+
+*.html linguist-documentation
+*.js linguist-documentation
+*.css linguist-documentation
+*.scss linguist-documentation
